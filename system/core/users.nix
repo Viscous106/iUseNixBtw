@@ -5,7 +5,8 @@
   users.users.${user.username} = {
     isNormalUser = true;
     shell        = pkgs.zsh;
-    extraGroups  = [ "wheel" "networkmanager" "video" "audio" "input" ];
+    # docker: use the daemon without sudo (group membership is root-equivalent).
+    extraGroups  = [ "wheel" "networkmanager" "video" "audio" "input" "docker" ];
     # Applied only when the account is created, so `passwd` keeps working.
     initialHashedPassword = user.hashedPassword;
   };
