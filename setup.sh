@@ -15,7 +15,7 @@ declare -A _SETUP_CMD_TO_PKG=(
   [git]=git             [wipefs]=util-linux     [sgdisk]=gptfdisk
   [partprobe]=parted    [mkfs.fat]=dosfstools   [mkfs.btrfs]=btrfs-progs
   [btrfs]=btrfs-progs   [mount]=util-linux      [umount]=util-linux
-  [ping]=iputils        [lsblk]=util-linux      [sed]=gnused
+  [curl]=curl           [lsblk]=util-linux      [sed]=gnused
   [mkpasswd]=mkpasswd
 )
 _SETUP_MISSING_PKGS=()
@@ -46,7 +46,7 @@ if ! command -v nixos-install >/dev/null 2>&1; then
   exit 1
 fi
 
-if ! ping -c1 -W3 cache.nixos.org >/dev/null 2>&1; then
+if ! curl -sSf -o /dev/null --max-time 8 -I https://cache.nixos.org >/dev/null 2>&1; then
   echo "No network reachable. The install needs to fetch flake inputs (nixpkgs," >&2
   echo "home-manager, Hyprland, ...) — connect to the internet first." >&2
   exit 1
