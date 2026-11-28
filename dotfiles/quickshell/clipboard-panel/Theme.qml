@@ -23,7 +23,7 @@ Item {
     readonly property color background:   _c("background",       "#131317")
     readonly property color surface:      _c("surface",          "#131317")
     readonly property color surfaceHigh:  _c("surfaceContainer", "#201f23")
-    readonly property color onSurface:    _c("onSurface",        "#e5e1e7")
+    readonly property color foreground:   _c("onSurface",        "#e5e1e7")
     readonly property color outline:      _c("outline",          "#918f9a")
     readonly property color primary:      _c("primary",          "#c2c1ff")
 

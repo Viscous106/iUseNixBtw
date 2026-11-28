@@ -19,6 +19,8 @@ ShellRoot {
         onTriggered: {
             check("good: primary",           "#c2c1ff", String(good.primary));
             check("good: background",        "#131317", String(good.background));
+            check("good: foreground",        "#e5e1e7", String(good.foreground));
+            check("bad: foreground fallback","#e5e1e7", String(bad.foreground));
             check("good: loaded",            "true",    String(good.loaded));
             check("bad: fallback background","#131317", String(bad.background));
             check("bad: not loaded",         "false",   String(bad.loaded));

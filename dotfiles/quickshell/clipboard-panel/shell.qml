@@ -60,20 +60,18 @@ ShellRoot {
             store.remove(current.id);
         }
 
-        Rectangle {
-            anchors.fill: parent
-            color: Qt.rgba(0, 0, 0, 0.45)
-            MouseArea { anchors.fill: parent; onClicked: win.close() }
-        }
+        // Click-catcher only: the panel floats over the desktop undimmed, like the launcher.
+        MouseArea { anchors.fill: parent; onClicked: win.close() }
 
         Rectangle {
-            anchors.centerIn: parent
-            width: 440
-            height: Math.min(600, parent.height - 80)
-            radius: 16
+            id: panel
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottom: parent.bottom
+            anchors.bottomMargin: 20
+            width: 620
+            height: content.implicitHeight + 32
+            radius: 28
             color: appTheme.surface
-            border.width: 1
-            border.color: appTheme.outline
 
             MouseArea { anchors.fill: parent }
 
@@ -92,48 +90,20 @@ ShellRoot {
                 }
 
                 ColumnLayout {
+                    id: content
                     anchors.fill: parent
                     anchors.margins: 16
-                    spacing: 12
-
-                    RowLayout {
-                        Layout.fillWidth: true
-
-                        Text {
-                            text: "Clipboard"
-                            color: appTheme.onSurface
-                            font.pixelSize: 18
-                            font.bold: true
-                            Layout.fillWidth: true
-                        }
-
-                        Rectangle {
-                            implicitWidth: clearLabel.implicitWidth + 24
-                            implicitHeight: 30
-                            radius: 8
-                            color: appTheme.surfaceHigh
-
-                            Text {
-                                id: clearLabel
-                                anchors.centerIn: parent
-                                text: "Clear all"
-                                color: appTheme.onSurface
-                                font.pixelSize: 13
-                            }
-                            MouseArea { anchors.fill: parent; onClicked: store.clearAll() }
-                        }
-                    }
+                    spacing: 16
 
                     ListView {
                         id: view
                         Layout.fillWidth: true
-                        Layout.fillHeight: true
+                        Layout.preferredHeight: Math.min(contentHeight, win.height - 220)
+                        visible: store.entries.length > 0
                         clip: true
                         spacing: 8
-                        visible: store.entries.length > 0
                         model: store.entries
                         currentIndex: 0
-                        highlightFollowsCurrentItem: true
 
                         delegate: Card {
                             required property var modelData
@@ -149,14 +119,59 @@ ShellRoot {
                     }
 
                     Text {
-                        visible: store.entries.length === 0 && !store.loading
+                        visible: store.entries.length === 0
                         Layout.fillWidth: true
-                        Layout.fillHeight: true
+                        Layout.preferredHeight: 96
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
-                        text: "Nothing copied yet"
+                        text: store.loading ? "" : "Nothing copied yet"
                         color: appTheme.outline
                         font.pixelSize: 14
+                    }
+
+                    // Footer sits where the launcher's search bar is.
+                    Rectangle {
+                        Layout.fillWidth: true
+                        implicitHeight: 48
+                        radius: height / 2
+                        color: appTheme.surfaceHigh
+
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.leftMargin: 20
+                            anchors.rightMargin: 8
+                            spacing: 12
+
+                            Text {
+                                text: "Clipboard"
+                                color: appTheme.foreground
+                                font.pixelSize: 15
+                            }
+
+                            Text {
+                                Layout.fillWidth: true
+                                text: "Enter paste · p pin · x delete"
+                                color: appTheme.outline
+                                font.pixelSize: 12
+                                elide: Text.ElideRight
+                            }
+
+                            Rectangle {
+                                implicitWidth: clearLabel.implicitWidth + 28
+                                implicitHeight: 32
+                                radius: height / 2
+                                color: Qt.rgba(appTheme.primary.r, appTheme.primary.g, appTheme.primary.b, 0.15)
+
+                                Text {
+                                    id: clearLabel
+                                    anchors.centerIn: parent
+                                    text: "Clear all"
+                                    color: appTheme.primary
+                                    font.pixelSize: 13
+                                }
+                                MouseArea { anchors.fill: parent; onClicked: store.clearAll() }
+                            }
+                        }
                     }
                 }
             }
