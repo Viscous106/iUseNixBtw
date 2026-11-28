@@ -17,6 +17,7 @@ let
     "hypr/shaders"                 = "hypr/shaders";
     "quickshell/wallpaper-picker"  = "quickshell/wallpaper-picker";
     "quickshell/rope-select"       = "quickshell/rope-select";
+    "quickshell/clipboard-panel"   = "quickshell/clipboard-panel";
     "rofi"                         = "rofi";
     "swappy"                       = "swappy";
     "wl-kbptr"                     = "wl-kbptr";

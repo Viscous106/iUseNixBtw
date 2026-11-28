@@ -27,6 +27,7 @@ inputs: final: prev: {
   opera            = final.callPackage ../pkgs/opera.nix { };            # dropped from nixpkgs; repacks the official .deb
   wallpaper-picker = final.callPackage ../pkgs/wallpaper-picker.nix { }; # SUPER+W, docs/design/wallpaper-picker.md
   rope-select      = final.callPackage ../pkgs/rope-select.nix { };      # region selector for screenshot/record
+  clipboard-panel  = final.callPackage ../pkgs/clipboard-panel.nix { };  # SUPER+V, docs/design/clipboard-panel.md
   codex-whoami     = final.callPackage ../pkgs/codex-whoami.nix { };
   claude-whoami    = final.callPackage ../pkgs/claude-whoami.nix { };
   solc-bin         = final.callPackage ../pkgs/solc-bin.nix { };         # pinned solc builds for web3.nix

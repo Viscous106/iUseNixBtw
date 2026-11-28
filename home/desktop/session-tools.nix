@@ -5,6 +5,7 @@
   home.packages = with pkgs; [
     wallpaper-picker   # SUPER+W (pkgs/wallpaper-picker.nix)
     rope-select        # region picker for screenshots/recording
+    clipboard-panel    # SUPER+V (pkgs/clipboard-panel.nix)
     awww               # image wallpapers (used by wallpaper-picker)
     grim
     slurp

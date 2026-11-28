@@ -32,9 +32,9 @@ hl.bind(mod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mod .. " + Q", hl.dsp.window.close())
 hl.bind(mod .. " + S", hl.dsp.exec_cmd(sd .. "/RofiSearch.sh"))
 hl.bind(mod .. " + U", hl.dsp.workspace.toggle_special())
--- Clipboard history (cliphist via fuzzel). Not `shell picker openClip`, which is
+-- Clipboard history (cliphist via clipboard-panel). Not `shell picker openClip`, which is
 -- screenshot-region-to-clipboard.
-hl.bind(mod .. " + V", hl.dsp.exec_cmd("caelestia clipboard"))
+hl.bind(mod .. " + V", hl.dsp.exec_cmd("clipboard-panel"))
 -- Wallpaper picker (docs/design/wallpaper-picker.md)
 hl.bind(mod .. " + W", hl.dsp.exec_cmd("wallpaper-picker"))
 -- move focus
