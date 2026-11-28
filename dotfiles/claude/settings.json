@@ -1,4 +1,7 @@
 {
+  "env": {
+    "CLAUDE_CODE_SCROLL_SPEED": "1"
+  },
   "permissions": {
     "allow": [
       "Bash(git status *)",
