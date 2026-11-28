@@ -26,6 +26,12 @@ Item {
     readonly property color foreground:   _c("onSurface",        "#e5e1e7")
     readonly property color outline:      _c("outline",          "#918f9a")
     readonly property color primary:      _c("primary",          "#c2c1ff")
+    readonly property color surfaceHigher:  _c("surfaceContainerHigh",    "#2a292e")
+    readonly property color surfaceHighest: _c("surfaceContainerHighest", "#353438")
+    readonly property color foregroundMuted: _c("onSurfaceVariant",      "#c7c5d1")
+    readonly property color primaryText:  _c("onPrimary",        "#282b60")   // text on a primary fill
+    readonly property color accent:       _c("tertiary",         "#f4b2e2")
+    readonly property color border:       _c("outlineVariant",   "#46464f")
 
     FileView {
         path: root.schemePath

@@ -30,8 +30,12 @@ Rectangle {
 
     height: isImage ? 88 : 56
     radius: 16
-    color: selected ? theme.surfaceHigh
-         : hover.hovered ? Qt.rgba(theme.surfaceHigh.r, theme.surfaceHigh.g, theme.surfaceHigh.b, 0.5)
+    // Selected row is a solid primary pill, like the bar's active capsule.
+    readonly property color titleColor: selected ? theme.primaryText : theme.foreground
+    readonly property color subtitleColor: selected ? Qt.rgba(theme.primaryText.r, theme.primaryText.g, theme.primaryText.b, 0.75) : theme.foregroundMuted
+
+    color: selected ? theme.primary
+         : hover.hovered ? Qt.rgba(theme.surfaceHighest.r, theme.surfaceHighest.g, theme.surfaceHighest.b, 0.7)
          : "transparent"
 
     HoverHandler { id: hover }
@@ -65,12 +69,12 @@ Rectangle {
             Layout.preferredHeight: 40
             Layout.alignment: Qt.AlignVCenter
             radius: 12
-            color: Qt.rgba(theme.primary.r, theme.primary.g, theme.primary.b, 0.15)
+            color: root.selected ? Qt.rgba(theme.primaryText.r, theme.primaryText.g, theme.primaryText.b, 0.15) : theme.surfaceHighest
 
             Text {
                 anchors.centerIn: parent
                 text: "Aa"
-                color: theme.primary
+                color: root.selected ? theme.primaryText : theme.accent
                 font.pixelSize: 14
                 font.bold: true
             }
@@ -87,7 +91,7 @@ Rectangle {
                 Layout.fillWidth: true
                 text: root.title
                 textFormat: Text.PlainText
-                color: theme.foreground
+                color: root.titleColor
                 font.pixelSize: 15
                 elide: Text.ElideRight
                 maximumLineCount: 1
@@ -97,7 +101,7 @@ Rectangle {
                 Layout.fillWidth: true
                 text: root.subtitle
                 textFormat: Text.PlainText
-                color: theme.outline
+                color: root.subtitleColor
                 font.pixelSize: 12
                 elide: Text.ElideRight
             }
@@ -116,7 +120,8 @@ Rectangle {
                 delegate: Text {
                     required property var modelData
                     text: modelData.label
-                    color: modelData.act === "pin" && root.entry.pinned ? theme.primary : theme.outline
+                    color: root.selected ? theme.primaryText
+                         : modelData.act === "pin" && root.entry.pinned ? theme.primary : theme.foregroundMuted
                     font.pixelSize: 13
 
                     MouseArea {

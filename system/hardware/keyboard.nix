@@ -82,6 +82,14 @@
     options = "";      # keyd handles caps/mod remapping at kernel level
   };
 
+  # Lets the logged-in user open the R75's hidraw nodes, so VIA (WebHID) can configure it.
+  # Must be a 70- rule: uaccess in 99-local.rules is applied too late.
+  services.udev.packages = [
+    (pkgs.writeTextDir "etc/udev/rules.d/70-via-r75.rules" ''
+      KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="342d", ATTRS{idProduct}=="e484", TAG+="uaccess"
+    '')
+  ];
+
   # /dev/uinput for the input group (keyd, Wispr Flow, input-remapper).
   services.udev.extraRules = ''
     KERNEL=="uinput", GROUP="input", MODE="0660"

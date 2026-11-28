@@ -23,7 +23,13 @@ cat > "$WORK/scheme_good.json" <<'JSON'
   "surfaceContainer": "201f23",
   "onSurface": "e5e1e7",
   "outline": "918f9a",
-  "primary": "c2c1ff"
+  "primary": "c2c1ff",
+  "onPrimary": "010203",
+  "tertiary": "040506",
+  "surfaceContainerHigh": "070809",
+  "surfaceContainerHighest": "0a0b0c",
+  "onSurfaceVariant": "0d0e0f",
+  "outlineVariant": "101112"
 }}
 JSON
 echo '{"notColours": true}' > "$WORK/scheme_nokey.json"

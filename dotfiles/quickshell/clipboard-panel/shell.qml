@@ -1,5 +1,6 @@
 // Clipboard history panel; see docs/design/clipboard-panel.md
 import QtQuick
+import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
@@ -63,15 +64,34 @@ ShellRoot {
         // Click-catcher only: the panel floats over the desktop undimmed, like the launcher.
         MouseArea { anchors.fill: parent; onClicked: win.close() }
 
-        Rectangle {
-            id: panel
+        Item {
+            id: frame
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.bottom: parent.bottom
             anchors.bottomMargin: 20
             width: 620
             height: content.implicitHeight + 32
+
+            // Shadow so the panel lifts off a desktop of the same dark tone.
+            Rectangle { id: shadowSource; anchors.fill: parent; radius: 28; color: "black"; visible: false }
+            MultiEffect {
+                source: shadowSource
+                anchors.fill: shadowSource
+                autoPaddingEnabled: true
+                shadowEnabled: true
+                shadowColor: "black"
+                shadowOpacity: 0.7
+                shadowBlur: 1.0
+                shadowVerticalOffset: 6
+            }
+
+        Rectangle {
+            id: panel
+            anchors.fill: parent
             radius: 28
-            color: appTheme.surface
+            color: appTheme.surfaceHigher
+            border.width: 1
+            border.color: appTheme.border
 
             MouseArea { anchors.fill: parent }
 
@@ -125,7 +145,7 @@ ShellRoot {
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
                         text: store.loading ? "" : "Nothing copied yet"
-                        color: appTheme.outline
+                        color: appTheme.foregroundMuted
                         font.pixelSize: 14
                     }
 
@@ -134,7 +154,7 @@ ShellRoot {
                         Layout.fillWidth: true
                         implicitHeight: 48
                         radius: height / 2
-                        color: appTheme.surfaceHigh
+                        color: appTheme.surfaceHighest
 
                         RowLayout {
                             anchors.fill: parent
@@ -151,7 +171,7 @@ ShellRoot {
                             Text {
                                 Layout.fillWidth: true
                                 text: "Enter paste · p pin · x delete"
-                                color: appTheme.outline
+                                color: appTheme.foregroundMuted
                                 font.pixelSize: 12
                                 elide: Text.ElideRight
                             }
@@ -160,13 +180,13 @@ ShellRoot {
                                 implicitWidth: clearLabel.implicitWidth + 28
                                 implicitHeight: 32
                                 radius: height / 2
-                                color: Qt.rgba(appTheme.primary.r, appTheme.primary.g, appTheme.primary.b, 0.15)
+                                color: appTheme.primary
 
                                 Text {
                                     id: clearLabel
                                     anchors.centerIn: parent
                                     text: "Clear all"
-                                    color: appTheme.primary
+                                    color: appTheme.primaryText
                                     font.pixelSize: 13
                                 }
                                 MouseArea { anchors.fill: parent; onClicked: store.clearAll() }
@@ -175,6 +195,7 @@ ShellRoot {
                     }
                 }
             }
+        }
         }
     }
 }

@@ -21,6 +21,18 @@ ShellRoot {
             check("good: background",        "#131317", String(good.background));
             check("good: foreground",        "#e5e1e7", String(good.foreground));
             check("bad: foreground fallback","#e5e1e7", String(bad.foreground));
+            check("good: surfaceHigher",     "#070809", String(good.surfaceHigher));
+            check("good: surfaceHighest",    "#0a0b0c", String(good.surfaceHighest));
+            check("good: foregroundMuted",   "#0d0e0f", String(good.foregroundMuted));
+            check("good: primaryText",       "#010203", String(good.primaryText));
+            check("good: accent",            "#040506", String(good.accent));
+            check("good: border",            "#101112", String(good.border));
+            check("bad: surfaceHigher",      "#2a292e", String(bad.surfaceHigher));
+            check("bad: surfaceHighest",     "#353438", String(bad.surfaceHighest));
+            check("bad: foregroundMuted",    "#c7c5d1", String(bad.foregroundMuted));
+            check("bad: primaryText",        "#282b60", String(bad.primaryText));
+            check("bad: accent",             "#f4b2e2", String(bad.accent));
+            check("bad: border",             "#46464f", String(bad.border));
             check("good: loaded",            "true",    String(good.loaded));
             check("bad: fallback background","#131317", String(bad.background));
             check("bad: not loaded",         "false",   String(bad.loaded));

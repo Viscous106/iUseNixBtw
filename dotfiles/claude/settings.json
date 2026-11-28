@@ -1,6 +1,6 @@
 {
   "env": {
-    "CLAUDE_CODE_SCROLL_SPEED": "10"
+    "CLAUDE_CODE_SCROLL_SPEED": "1"
   },
   "permissions": {
     "allow": [
@@ -135,7 +135,7 @@
       "Bash(gh auth *)"
     ]
   },
-  "model": "opus",
+  "model": "sonnet",
   "hooks": {
     "Notification": [
       {
