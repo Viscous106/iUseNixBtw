@@ -12,7 +12,7 @@ a thumbnail, so you can see *which* image you are about to paste. Look is free;
 context is the point. Today fuzzel shows image entries as a text line with no
 preview.
 
-Non-goals: search-as-you-type, a per-card "…" menu, editing entries.
+Non-goals: a per-card "…" menu, editing entries.
 Anti-goal: touching the live setup before the branch is merged.
 
 ## Approaches
@@ -34,6 +34,7 @@ Anti-goal: touching the live setup before the branch is merged.
 | Paste target | Ctrl+Shift+V for terminals, Ctrl+V otherwise, chosen from the focused window class via `hyprctl` |
 | Auto-paste | On by default, switchable off by one variable in the helper script |
 | Keys | `Esc` close, arrows or `j`/`k` move, `Enter` select, `p` pin/unpin |
+| Search | `s` enters search mode: letters filter the list (every word must match; images match "image", pins "pinned"), `Esc` leaves it, `Enter` selects the match. Only the first ~100 characters of long text are searchable (cliphist's preview) |
 | Theming | Same `scheme.json` reading as `wallpaper-picker` |
 | History source | cliphist; the `wl-paste --watch cliphist store` lines in `startup_apps.lua` stay |
 

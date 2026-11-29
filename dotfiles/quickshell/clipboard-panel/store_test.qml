@@ -18,7 +18,14 @@ ShellRoot {
     property bool immediateFired: false
     Timer {
         running: true; repeat: true; interval: 500
+        // A throw would skip the rest of a step and a later step could still print ALL PASS.
         onTriggered: {
+            try { runStep(); } catch (e) { console.log("  FAIL: exception: " + e); fails++; }
+        }
+    }
+
+    function runStep() {
+        {
             step++;
             if (step === 1) {
                 check("ok: two entries",      2,   ok.entries.length);
@@ -29,6 +36,16 @@ ShellRoot {
                 check("empty: not loading",   false, empty.loading);
                 check("junk: no entries",     0,   junk.entries.length);
                 check("junk: not loading",    false, junk.loading);
+                // Filter: case-insensitive, every word must match; images match "image", pins match "pinned".
+                const ids = q => { ok.query = q; return ok.visibleEntries.map(e => e.id).join(","); };
+                check("no query shows everything", "p:a,2", ids(""));
+                check("text match",                "p:a",   ids("X"));
+                check("image kind matches 'image'", "2",    ids("IMAGE"));
+                check("pins match 'pinned'",       "p:a",   ids("pinned"));
+                check("words are ANDed",           "",      ids("x image"));
+                check("no match",                  "",      ids("zzz"));
+                check("whitespace-only query shows everything", "p:a,2", ids("   "));
+                ok.query = "";
                 ok.whenIdle(() => immediateFired = true);
                 check("whenIdle runs at once when idle", true, immediateFired);
             } else if (step === 2) {

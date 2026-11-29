@@ -42,6 +42,10 @@ check "panel exits" "exited" "$(run j p -k Return)"
 check "pin sent for second entry" "1" "$(grep -c '^pin 12$' "$LOG")"
 check "select sent for second entry" "1" "$(grep -c '^select 12$' "$LOG")"
 
+echo "== s, typing, Enter: filters then selects the match =="
+check "panel exits" "exited" "$(run s sec -k Return)"
+check "select sent for the matching entry" "1" "$(grep -c '^select 12$' "$LOG")"
+
 echo "== Escape closes without selecting =="
 check "panel exits" "exited" "$(run -k Escape)"
 check "nothing selected" "0" "$(grep -c '^select' "$LOG")"

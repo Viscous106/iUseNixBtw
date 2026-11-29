@@ -10,6 +10,17 @@ Item {
 
     // Same shape as `clipboard.sh list`: {id, kind, pinned, text, thumb}.
     property var entries: []
+    // Search: every word must appear in the entry's text (images also match "image", pins "pinned").
+    property string query: ""
+    readonly property var visibleEntries: {
+        const words = query.toLowerCase().split(/\s+/).filter(w => w !== "");
+        if (words.length === 0) return entries;
+        return entries.filter(e => {
+            const hay = ((e.kind === "image" ? "image " : "") + (e.pinned ? "pinned " : "") + e.text).toLowerCase();
+            return words.every(w => hay.indexOf(w) >= 0);
+        });
+    }
+
     readonly property bool loading: _listBusy
 
     // True from an action starting until its reload has landed; quitting earlier would kill the child.

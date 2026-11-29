@@ -64,6 +64,7 @@ export CP_TEST_PARTIAL="$WORK/scheme_partial.json"
 run_test "theme_test.qml" "theme_test.qml" 15
 
 run_test "card_test.qml" "card_test.qml" 15
+run_test "input_test.qml" "input_test.qml" 15
 
 export CP_TEST_STUB="$WORK/stub_ok.sh" CP_TEST_EMPTY="$WORK/stub_empty.sh" CP_TEST_JUNK="$WORK/stub_junk.sh"
 export CP_TEST_LOG="$WORK/log"

@@ -8,6 +8,7 @@ import Quickshell.Wayland
 ShellRoot {
     Theme { id: appTheme }
     Store { id: store }
+    Input { id: input }
 
     PanelWindow {
         id: win
@@ -21,21 +22,35 @@ ShellRoot {
         WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
         WlrLayershell.namespace: "clipboard-panel"
 
-        readonly property var current: store.entries[view.currentIndex] || null
+        readonly property var current: store.visibleEntries[view.currentIndex] || null
 
-        // Reloads replace the model and reset the selection; keep the user's place.
+        // Reloads and filter changes replace the model and reset the selection; keep the user's place.
         property int wantIndex: 0
         Connections {
             target: store
-            function onEntriesChanged() {
-                view.currentIndex = Math.min(win.wantIndex, store.entries.length - 1);
+            function onVisibleEntriesChanged() {
+                view.currentIndex = Math.min(win.wantIndex, store.visibleEntries.length - 1);
             }
         }
 
         function move(delta) {
-            if (store.entries.length === 0) return;
-            wantIndex = Math.max(0, Math.min(store.entries.length - 1, view.currentIndex + delta));
+            if (store.visibleEntries.length === 0) return;
+            wantIndex = Math.max(0, Math.min(store.visibleEntries.length - 1, view.currentIndex + delta));
             view.currentIndex = wantIndex;
+        }
+
+        // `s` starts search mode: letters filter the list instead of acting as shortcuts.
+        property bool searching: false
+
+        function setQuery(q) {
+            wantIndex = 0;
+            store.query = q;
+            view.currentIndex = 0;
+        }
+
+        function exitSearch() {
+            searching = false;
+            setQuery("");
         }
 
         // Quitting kills a running helper, and a pending pin/delete changes which entry is current.
@@ -100,12 +115,18 @@ ShellRoot {
                 focus: true
 
                 Keys.onPressed: event => {
-                    if (event.key === Qt.Key_Escape) win.close();
-                    else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) win.choose();
-                    else if (event.key === Qt.Key_Down || event.key === Qt.Key_J) win.move(1);
-                    else if (event.key === Qt.Key_Up || event.key === Qt.Key_K) win.move(-1);
-                    else if (event.key === Qt.Key_P) win.togglePin();
-                    else if (event.key === Qt.Key_Delete || event.key === Qt.Key_X) win.removeCurrent();
+                    switch (input.resolve(win.searching, event.key, event.text, event.modifiers)) {
+                    case "close":      win.close(); break;
+                    case "choose":     win.choose(); break;
+                    case "down":       win.move(1); break;
+                    case "up":         win.move(-1); break;
+                    case "pin":        win.togglePin(); break;
+                    case "remove":     win.removeCurrent(); break;
+                    case "search":     win.searching = true; break;
+                    case "exitSearch": win.exitSearch(); break;
+                    case "backspace":  win.setQuery(store.query.slice(0, -1)); break;
+                    case "type":       win.setQuery(store.query + event.text); break;
+                    }
                     event.accepted = true;
                 }
 
@@ -119,10 +140,10 @@ ShellRoot {
                         id: view
                         Layout.fillWidth: true
                         Layout.preferredHeight: Math.min(contentHeight, win.height - 220)
-                        visible: store.entries.length > 0
+                        visible: store.visibleEntries.length > 0
                         clip: true
                         spacing: 8
-                        model: store.entries
+                        model: store.visibleEntries
                         currentIndex: 0
 
                         delegate: Card {
@@ -139,12 +160,12 @@ ShellRoot {
                     }
 
                     Text {
-                        visible: store.entries.length === 0
+                        visible: store.visibleEntries.length === 0
                         Layout.fillWidth: true
                         Layout.preferredHeight: 96
                         horizontalAlignment: Text.AlignHCenter
                         verticalAlignment: Text.AlignVCenter
-                        text: store.loading ? "" : "Nothing copied yet"
+                        text: store.loading ? "" : store.entries.length === 0 ? "Nothing copied yet" : "No matches"
                         color: appTheme.foregroundMuted
                         font.pixelSize: 14
                     }
@@ -163,20 +184,24 @@ ShellRoot {
                             spacing: 12
 
                             Text {
-                                text: "Clipboard"
-                                color: appTheme.foreground
+                                text: win.searching ? "Search" : "Clipboard"
+                                color: win.searching ? appTheme.primary : appTheme.foreground
                                 font.pixelSize: 15
                             }
 
                             Text {
                                 Layout.fillWidth: true
-                                text: "Enter paste · p pin · x delete"
-                                color: appTheme.foregroundMuted
-                                font.pixelSize: 12
-                                elide: Text.ElideRight
+                                text: !win.searching ? "Enter paste · p pin · x delete · s search"
+                                    : store.query === "" ? "type to filter · Esc to cancel"
+                                    : store.query + "|"
+                                textFormat: Text.PlainText
+                                color: win.searching && store.query !== "" ? appTheme.foreground : appTheme.foregroundMuted
+                                font.pixelSize: win.searching && store.query !== "" ? 15 : 12
+                                elide: Text.ElideLeft
                             }
 
                             Rectangle {
+                                visible: !win.searching
                                 implicitWidth: clearLabel.implicitWidth + 28
                                 implicitHeight: 32
                                 radius: height / 2
