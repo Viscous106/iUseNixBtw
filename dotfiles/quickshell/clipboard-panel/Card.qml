@@ -1,4 +1,4 @@
-// One clipboard entry, laid out like a caelestia launcher row: leading image, title, subtitle.
+// One clipboard entry, laid out like a caelestia launcher row: thumbnail (images only), title, subtitle.
 import QtQuick
 import QtQuick.Layouts
 
@@ -61,23 +61,6 @@ Rectangle {
             fillMode: Image.PreserveAspectFit
             horizontalAlignment: Image.AlignLeft
             asynchronous: true
-        }
-
-        Rectangle {
-            visible: !root.isImage
-            Layout.preferredWidth: 40
-            Layout.preferredHeight: 40
-            Layout.alignment: Qt.AlignVCenter
-            radius: 12
-            color: root.selected ? Qt.rgba(theme.primaryText.r, theme.primaryText.g, theme.primaryText.b, 0.15) : theme.surfaceHighest
-
-            Text {
-                anchors.centerIn: parent
-                text: "Aa"
-                color: root.selected ? theme.primaryText : theme.accent
-                font.pixelSize: 14
-                font.bold: true
-            }
         }
 
         ColumnLayout {
