@@ -52,10 +52,10 @@
        echo "Warning: /persist/secrets not found. Creating dummy structure for portability."
        $DRY_RUN_CMD mkdir -p /persist/secrets/ssh
        $DRY_RUN_CMD touch /persist/secrets/git-identity
-       $DRY_RUN_CMD touch /persist/secrets/claude_api
+       $DRY_RUN_CMD mkdir -p /persist/secrets/claude_api
        $DRY_RUN_CMD touch /persist/secrets/openai_api
        $DRY_RUN_CMD echo "# Add your git config here" > /persist/secrets/git-identity
-       $DRY_RUN_CMD echo "# export CLAUDE_CODE_OAUTH_TOKEN=your_token_here" > /persist/secrets/claude_api
+       $DRY_RUN_CMD echo "# export CLAUDE_CODE_OAUTH_TOKEN=your_token_here" > /persist/secrets/claude_api/example
        $DRY_RUN_CMD echo "# export OPENAI_API_KEY=your_key_here" > /persist/secrets/openai_api
     fi
 

@@ -94,7 +94,23 @@
       # ── Git identity / API keys (portable-drive secrets, not from Arch —
       # Arch sets git identity via a plain ~/.gitconfig instead) ─────────────
       [ -f /persist/secrets/git-identity ] && source /persist/secrets/git-identity
-      [ -f /persist/secrets/claude_api ] && source /persist/secrets/claude_api
+      _claude_key_load() {
+        unset CLAUDE_CODE_OAUTH_TOKEN
+        for _k in /persist/secrets/claude_api/*(N.); do [[ $_k == *~ ]] || source "$_k"; done
+        unset _k
+      }
+      _claude_key_load
+      # Re-read the key on every launch; if /key switched it mid-session, relaunch with -c after exit.
+      claude() {
+        local rc
+        _claude_key_load; rm -f /persist/secrets/claude_api/.switched
+        command claude "$@"; rc=$?
+        while [[ $rc == 0 && -e /persist/secrets/claude_api/.switched ]]; do
+          rm -f /persist/secrets/claude_api/.switched; _claude_key_load
+          command claude -c; rc=$?
+        done
+        return $rc
+      }
       [ -f /persist/secrets/openai_api ] && source /persist/secrets/openai_api
 
       fastfetch
@@ -143,6 +159,7 @@
     tx      = "tmuxifier";
     "tmux-edit" = "cd ~/.config/tmuxifier/layouts && nvim";
     scrible = "tjournal";
+    key     = "~/.config/claude/helpers/claude-key.sh";
   };
 
   # ── zshenv / zprofile ───────────────────────────────────────────────────
