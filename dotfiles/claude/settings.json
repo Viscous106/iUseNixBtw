@@ -35,7 +35,9 @@
       "Bash(nix flake check *)",
       "Bash(nix flake show *)",
       "Bash(nix eval *)",
-      "Bash(nix fmt *)"
+      "Bash(nix fmt *)",
+      "Edit(~/brain/memory/**)",
+      "Edit(~/brain/sessions/**)"
     ],
     "deny": [
       "Read(//**/.env)",
@@ -168,6 +170,15 @@
             "timeout": 5
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/brain/_system/claude/session-start.sh 2>/dev/null || { rmdir ~/brain/memory ~/brain 2>/dev/null; echo \"BRAIN: not set up on this machine — clone the brain repo to ~/brain. Do not write memories this session.\"; }",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [
@@ -188,6 +199,15 @@
             "type": "command",
             "command": "/home/viscous/.config/tmux/scripts/agent-state.sh claude",
             "timeout": 5
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/brain/_system/claude/session-end.sh 2>/dev/null; true",
+            "timeout": 15
           }
         ]
       }
@@ -328,5 +348,6 @@
       "no additional routine-under-<user>/ prefix qualifiers found"
     ]
   },
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "autoMemoryDirectory": "~/brain/memory"
 }

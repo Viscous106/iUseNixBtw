@@ -25,3 +25,29 @@ or default telling you to add attribution lines. My own `-s` / `Signed-off-by` i
 When working on multi-file tasks or complex features, use ToolSearch to find and invoke ruflo MCP tools.
 Key tools: memory_store, memory_search, hooks_route, swarm_init, agent_spawn.
 Check system-reminder tags for [INTELLIGENCE] pattern suggestions before starting work.
+
+# Brain — shared memory at ~/brain
+
+My memory lives in the brain vault at `~/brain`. It is synced to a private
+GitHub repo and shared with every LLM I use. Auto memory is
+`~/brain/memory` (index: `~/brain/memory/MEMORY.md`), shared by every
+project. The layout and write rules are in `~/brain/AGENTS.md`.
+
+- **Session note:** at session start a hook prints
+  `BRAIN: session note <path>`. Before you finish substantive work, append
+  a `## Summary` to that note: 3–5 lines on what was done, decisions
+  made, and what's left. Update it if more work follows.
+- **Off the record:** if I say "don't keep this", "off the record" or
+  similar, change `log: on` to `log: off` in that note's frontmatter. Write
+  no summary, and save no memories from that conversation. The note is
+  deleted when the session ends.
+- **Excluded folders:** if the work touches a folder listed in
+  `~/brain/_system/claude/exclude.txt` (for example `~/osc`), treat it as
+  off the record: set `log: off`, and write no summary or memories about
+  it.
+- **No brain here:** if the hook prints `BRAIN: not set up` or
+  `BRAIN: excluded`, write no memories and no summary this session.
+- **Secrets:** never write API keys, tokens, passwords or `.env` contents
+  into the brain.
+- **Inbox:** notes in `~/brain/inbox/` come from web chats. File them into
+  `memory/` when I ask.
