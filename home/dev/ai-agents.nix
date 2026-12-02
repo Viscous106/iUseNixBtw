@@ -18,9 +18,10 @@ in
   ];
 
   # Linked into the repo directly: Claude's atomic rewrite fails if the first symlink hop is in the store.
-  # Skills/agents/commands come from the separate claude-skills repo (setup.md).
+  # Skills/agents/commands come from the separate claude-skills repo (setup.md); only /key is linked in from here.
   home.activation.linkClaudeSettings = config.lib.dag.entryAfter [ "writeBoundary" ] ''
     $DRY_RUN_CMD mkdir -p $HOME/.config/claude
     $DRY_RUN_CMD ln -sfn /persist/nixos-config/dotfiles/claude/settings.json $HOME/.config/claude/settings.json
+    [ -d $HOME/.config/claude/commands ] && $DRY_RUN_CMD ln -sfn /persist/nixos-config/dotfiles/claude/commands/key.md $HOME/.config/claude/commands/key.md || true
   '';
 }
