@@ -1,6 +1,6 @@
 {
   "env": {
-    "CLAUDE_CODE_SCROLL_SPEED": "1"
+    "CLAUDE_CODE_SCROLL_SPEED": "10"
   },
   "permissions": {
     "allow": [
@@ -229,7 +229,8 @@
     },
     "filesystem": {
       "allowWrite": [
-        "/persist/nixos-config"
+        "/persist/nixos-config",
+        "/persist/secrets/claude_api"
       ]
     },
     "credentials": {
@@ -281,6 +282,9 @@
     },
     "claude-sonnet-5-5": {
       "effortLevel": "high"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "xhigh"
     }
   },
   "tui": "fullscreen",
@@ -324,8 +328,5 @@
       "no additional routine-under-<user>/ prefix qualifiers found"
     ]
   },
-  "voiceEnabled": true,
-  "env": {
-    "CLAUDE_CODE_SCROLL_SPEED": "10"
-  }
+  "voiceEnabled": true
 }

@@ -6,7 +6,7 @@
 
     # claude-code only (overlays/default.nix), separate so it can move faster than the system. Rev-pinned (api.github.com
     # rate limit), so bump by hand: curl -sL https://channels.nixos.org/nixos-unstable-small/git-revision
-    nixpkgs-claude.url = "github:NixOS/nixpkgs/94d35c7c05087e8b07373a403c55e97d99ff9af9";  # claude-code 2.1.296
+    nixpkgs-claude.url = "github:NixOS/nixpkgs/b5d3ea6c1e32509e55bbdc01820891a07adc47a6";  # claude-code 2.1.332
 
     home-manager = {
       url = "github:nix-community/home-manager";
