@@ -34,7 +34,14 @@ hl.config({
       drag_lock              = false,
     },
     touchdevice = { enabled = true },
-    tablet = { transform = 0, left_handed = false },
+    -- Huion HS610 (16:10) cropped to 16:9 so strokes aren't stretched; follows the focused monitor.
+    tablet = {
+      transform            = 0,
+      left_handed          = false,
+      output               = "current",
+      active_area_size     = { 254, 142.875 },
+      active_area_position = { 0, 7.9375 },
+    },
   },
 
   gestures = {
