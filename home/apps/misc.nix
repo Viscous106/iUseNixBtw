@@ -16,6 +16,10 @@
     # Journal
     tui-journal     # `tjournal`; aliased as `scrible` in home/shell/zsh.nix
 
+    # Pen tablet: handwritten notes / PDF annotation and an infinite whiteboard
+    xournalpp
+    rnote
+
     # Networking / testing utilities
     speedtest-cli   # not `speedtest`, an unrelated GTK4 app
     prettyping

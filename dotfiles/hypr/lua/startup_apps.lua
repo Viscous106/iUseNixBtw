@@ -5,6 +5,8 @@ local scriptsDir = U.scriptsDir
 
 hl.on("hyprland.start", function()
   hl.exec_cmd("keyd-application-mapper -d")
+  -- Hyprland skips XDG autostart, so load the tablet pad's input-remapper preset here.
+  hl.exec_cmd("input-remapper-control --command autoload")
 
   -- Reapply the last wallpaper via the picker's own apply path (no Qt startup).
   hl.exec_cmd("wallpaper-picker --restore")
