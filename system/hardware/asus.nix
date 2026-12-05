@@ -6,7 +6,7 @@
   programs.rog-control-center.enable = true;
   services.supergfxd.enable = true;
 
-  # Quiet (= power-saver) on AC too; asusd defaults to Performance there.
+  # Performance on AC, Balanced on battery; asusd switches on plug/unplug.
   services.asusd.asusdConfig.text = ''
     (
         charge_control_end_threshold: 80,
@@ -15,9 +15,9 @@
         ac_command: "",
         bat_command: "",
         platform_profile_linked_epp: true,
-        platform_profile_on_battery: Quiet,
+        platform_profile_on_battery: Balanced,
         change_platform_profile_on_battery: true,
-        platform_profile_on_ac: Quiet,
+        platform_profile_on_ac: Performance,
         change_platform_profile_on_ac: true,
         profile_quiet_epp: Power,
         profile_balanced_epp: BalancePower,
