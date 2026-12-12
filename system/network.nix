@@ -48,11 +48,12 @@
   # ── Tailscale + SSH ───────────────────────────────────────────────────────
   services.tailscale.enable = true;  # run `sudo tailscale up` once to log in
 
-  # sshd runs but is not opened on untrusted networks; reach it over Tailscale.
+  # Password SSH from any device on any network (opens port 22 in the firewall).
   services.openssh = {
     enable = true;
-    settings.PasswordAuthentication = true;  # false also strips pam_unix from sshd, so no password prompt at all
-    openFirewall = false;
+    settings.PasswordAuthentication = true;
+    settings.PermitRootLogin = "no";
+    openFirewall = true;
   };
 
   programs.ssh = {
