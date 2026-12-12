@@ -51,7 +51,7 @@
   # sshd runs but is not opened on untrusted networks; reach it over Tailscale.
   services.openssh = {
     enable = true;
-    settings.PasswordAuthentication = false;
+    settings.PasswordAuthentication = true;  # false also strips pam_unix from sshd, so no password prompt at all
     openFirewall = false;
   };
 
