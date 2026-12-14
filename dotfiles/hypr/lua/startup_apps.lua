@@ -4,7 +4,6 @@ local U = require("lua.user_defaults")
 local scriptsDir = U.scriptsDir
 
 hl.on("hyprland.start", function()
-  hl.exec_cmd("keyd-application-mapper -d")
   -- Hyprland skips XDG autostart, so load the tablet pad's input-remapper preset here.
   hl.exec_cmd("input-remapper-control --command autoload")
 
