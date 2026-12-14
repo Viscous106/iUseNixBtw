@@ -1,70 +1,69 @@
 { config, pkgs, lib, ... }:
 
 {
-  # ── keyd — kernel-level key remapping ─────────────────────────────────────
-  # keyd-application-mapper must be on PATH for the exec-once that starts it.
-  environment.systemPackages = [ pkgs.keyd ];
-
-  # Don't create a "keyd" group: keyd then calls setgid(), which the nixpkgs
-  # unit's sandbox blocks, and it crash-loops.
-
-  # keyd exits 15 on SIGTERM; treat it as clean so rebuilds don't mark it failed.
-  systemd.services.keyd.serviceConfig.SuccessExitStatus = "15";
-
-  services.keyd = {
+  # ── kanata — kernel-level key remapping ───────────────────────────────────
+  # One instance per config: a kanata instance applies a single layout to every device it grabs.
+  services.kanata = {
     enable = true;
 
-    keyboards.default = {
-      # ids from `keyd monitor`; the trailing hash disambiguates shared vendor:product ids.
-      ids = [ "*" ];
+    keyboards.main = {
+      extraDefCfg = ''
+        process-unmapped-keys yes
+        linux-device-detect-mode keyboard-only
+        linux-dev-names-exclude ("Wispr Flow Linux Helper")
+      '';
 
-      settings = {
-        # ── Main layer ──────────────────────────────────────────────────────
-        main = {
-          tab          = "overload(control, tab)";
-          backslash    = "overload(control, backslash)";
-          capslock     = "overload(alt, esc)";
-          enter        = "overload(alt, enter)";
-          space        = "overload(mouse_layer, space)";
+      config = ''
+        (defsrc)
 
-          leftshift    = "oneshot(shift)";
-          rightshift   = "oneshot(shift)";
+        ;; Hold = modifier, decided by the next key press; the huge timeout means a slow tap still types.
+        (defalias
+          tb (tap-hold-press 0 20000 tab lctl)
+          bs (tap-hold-press 0 20000 bksl lctl)
+          cp (tap-hold-press 0 20000 esc lalt)
+          en (tap-hold-press 0 20000 ret lalt)
+          sp (tap-hold-press 0 20000 spc (multi lctl (layer-while-held mouse)))
+          es (tap-hold-press 0 20000 esc (multi lctl (layer-while-held escfn)))
+          sh (one-shot 20000 lsft)
+        )
 
-          esc          = "overload(capslock_layer, esc)";
+        (deflayermap (base)
+          tab @tb  bksl @bs  caps @cp  ret @en  spc @sp
+          lsft @sh  rsft @sh  esc @es
+          lalt lmet  ralt rmet)
 
-          leftalt      = "layer(meta)";
-          rightalt     = "layer(meta)";
-        };
+        ;; Hold Space: Ctrl for everything unmapped, mouse and arrows on the mapped keys.
+        (deflayermap (mouse)
+          caps (unmod (lctl) mlft)
+          ret  (unmod (lctl) mrgt)
+          j    (unmod (lctl) left)
+          p    (unmod (lctl) right)
+          v    (unmod (lctl) up)
+          c    (unmod (lctl) down)
+          b    (unmod (lctl) spc))
 
-        # ── Mouse layer (hold Space for clicks + directional keys) ─────────
-        "mouse_layer:C" = {
-          capslock = "leftmouse";
-          enter    = "rightmouse";
-          j        = "left";
-          p        = "right";
-          v        = "up";
-          c        = "down";
-          b        = "space";
-        };
-
-        # ── Capslock layer (physical Esc + modifier) ─────────────────────────
-        "capslock_layer:C" = {
-          delete = "f24";      # Esc+Delete → F24 (can bind in Hyprland)
-          shift  = "capslock"; # Esc+Shift → actual Capslock toggle
-        };
-      };
+        ;; Hold physical Esc: Ctrl for everything unmapped.
+        (deflayermap (escfn)
+          del  (unmod (lctl) f24)
+          lsft (unmod (lctl) caps)
+          rsft (unmod (lctl) caps))
+      '';
     };
 
     # Wispr Flow's virtual keyboard sends US key positions (its paste is the US V key), so move
-    # each letter to its Dvorak position; Ctrl+V then reaches apps as Ctrl+v. Matches by prefix.
+    # each letter to its Dvorak position; Ctrl+V then reaches apps as Ctrl+v.
     keyboards.wispr-flow = {
-      ids = [ "1234:5678" ];
-      settings.main = {
-        b = "n"; c = "i"; d = "h"; e = "d"; f = "y"; g = "u"; h = "j"; i = "g";
-        j = "c"; k = "v"; l = "p"; n = "l"; o = "s"; p = "r"; q = "x"; r = "o";
-        s = "semicolon"; t = "k"; u = "f"; v = "dot"; w = "comma"; x = "b";
-        y = "t"; z = "slash";
-      };
+      extraDefCfg = ''
+        linux-dev-names-include ("Wispr Flow Linux Helper")
+      '';
+
+      config = ''
+        (defsrc)
+        (deflayermap (dvorak)
+          b n  c i  d h  e d  f y  g u  h j  i g  j c
+          k v  l p  n l  o s  p r  q x  r o  s ;  t k
+          u f  v .  w ,  x b  y t  z /)
+      '';
     };
   };
 
@@ -79,7 +78,7 @@
   services.xserver.xkb = {
     layout  = "us,us";  # dvp primary, plain us fallback — matches live kb_layout
     variant = "dvp,";   # switch with hyprctl switchxkblayout all next
-    options = "";      # keyd handles caps/mod remapping at kernel level
+    options = "";      # kanata handles caps/mod remapping at kernel level
   };
 
   # Lets the logged-in user open the R75's hidraw nodes, so VIA (WebHID) can configure it.
@@ -90,7 +89,7 @@
     '')
   ];
 
-  # /dev/uinput for the input group (keyd, Wispr Flow, input-remapper).
+  # /dev/uinput for the input group (kanata, Wispr Flow, input-remapper).
   services.udev.extraRules = ''
     KERNEL=="uinput", GROUP="input", MODE="0660"
   '';

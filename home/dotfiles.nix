@@ -26,7 +26,6 @@ let
     "gtk-3.0"                      = "gtk-3.0";
     "qt5ct"                        = "qt5ct";
     "qt6ct"                        = "qt6ct";
-    "keyd/app.conf"                = "keyd/app.conf";
 
     # Shell / terminal
     "zsh/starship.toml"            = "zsh/starship.toml";
