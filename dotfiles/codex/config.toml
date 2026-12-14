@@ -41,3 +41,20 @@ status_line = [
   "codex-version",
 ]
 status_line_use_colors = true
+
+[hooks.state]
+
+[hooks.state."/home/viscous/.codex/hooks.json:permission_request:0:0"]
+trusted_hash = "sha256:f0f1274c0045fe3f1ded886968a86c555b77db2461229d37ce8ed220ca1851a1"
+
+[hooks.state."/home/viscous/.codex/hooks.json:session_start:0:0"]
+trusted_hash = "sha256:5d759c8e46321ac34b2b68940c519fa6a0b86003b7150c68e82c3820b9e29678"
+
+[hooks.state."/home/viscous/.codex/hooks.json:session_end:0:0"]
+trusted_hash = "sha256:16f5dc4ee414ba52b9ccece2870bfd604b62f1b9c908b77aa05819e78cee2cb5"
+
+[hooks.state."/home/viscous/.codex/hooks.json:user_prompt_submit:0:0"]
+trusted_hash = "sha256:9fec281620c86ba5c92ffefba3fb1bf29bc79296a5f8cf9170284096a290e3e4"
+
+[hooks.state."/home/viscous/.codex/hooks.json:stop:0:0"]
+trusted_hash = "sha256:d11df6ac79e68277b927b3c9162386038a705f50e0916ea26b879a7efce49b54"

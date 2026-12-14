@@ -14,9 +14,17 @@ if (( ${#keys[@]} == 0 )); then
 fi
 
 list() {
+  local k any=0
+  for k in "${keys[@]}"; do
+    if grep -q "^[[:space:]]*export $line" "$dir/$k"; then echo "* $k"; any=1; else echo "  $k"; fi
+  done
+  (( any )) || echo "* none"
+}
+
+deactivate_all() {
   local k
   for k in "${keys[@]}"; do
-    if grep -q "^[[:space:]]*export $line" "$dir/$k"; then echo "* $k"; else echo "  $k"; fi
+    sed -i "s/^[[:space:]]*export $line/# export $line/" "$dir/$k"
   done
 }
 
@@ -29,6 +37,14 @@ want=$1
 if [[ $want == */* || $want == .* ]]; then
   echo "invalid key name" >&2
   exit 1
+fi
+
+# "none" is reserved: no token is exported, so claude falls back to its own /login credentials.
+if [[ ${want,,} == none ]]; then
+  deactivate_all
+  if [[ -n ${CLAUDECODE:-} ]]; then : > "$dir/.switched"; fi
+  echo "switched to none"
+  exit 0
 fi
 
 name=
@@ -52,9 +68,7 @@ if ! grep -q "^[[:space:]]*#\?[[:space:]]*export $line" "$dir/$name"; then
   exit 1
 fi
 
-for k in "${keys[@]}"; do
-  sed -i "s/^[[:space:]]*export $line/# export $line/" "$dir/$k"
-done
+deactivate_all
 sed -i "s/^[[:space:]]*#[[:space:]]*export $line/export $line/" "$dir/$name"
 # Marker for the zsh claude() wrapper: relaunch with -c once this session exits.
 if [[ -n ${CLAUDECODE:-} ]]; then : > "$dir/.switched"; fi

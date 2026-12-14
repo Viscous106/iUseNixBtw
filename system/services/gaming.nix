@@ -16,6 +16,6 @@
     nvtopPackages.full             # GPU monitor
     mangohud                       # in-game FPS/GPU overlay
     lutris                         # non-Steam game library
-    wineWowPackages.stable         # Wine for Lutris (32+64-bit)
+    wineWow64Packages.stable       # Wine for Lutris (32+64-bit)
   ];
 }

@@ -11,12 +11,11 @@ TRANSFORM_FILE="$STATE_DIR/hypr-rotation"          # also read by MonitorAuto.sh
 SENSOR_FILE="$STATE_DIR/hypr-rotation-sensor"      # last orientation the sensor reported
 TABLET_FILE="$STATE_DIR/hypr-tablet-mode"          # exists == folded
 
-# keyd grabs the keyboard and re-emits via virtual devices, so those must go too.
+# kanata grabs the keyboard and re-emits via its own virtual device, so that must go too.
 TABLET_MUTE=(
   at-translated-set-2-keyboard
-  keyd-virtual-keyboard
+  kanata
   elan-touchpad
-  keyd-virtual-pointer
 )
 
 # The Lua parser rejects `hyprctl keyword`; everything goes through eval.

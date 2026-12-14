@@ -1,5 +1,5 @@
 ---
-description: Switch Claude OAuth account (/key <name>; /key alone lists them)
+description: Switch Claude OAuth account (/key <name>; /key none stops using all keys; /key alone lists them)
 argument-hint: [name]
 allowed-tools: Bash(~/.config/claude/helpers/claude-key.sh:*)
 ---
