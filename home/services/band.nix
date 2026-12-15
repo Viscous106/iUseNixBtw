@@ -1,0 +1,25 @@
+{ config, pkgs, ... }:
+
+let
+  # The seats' Claude runtime needs the active token, loaded like zsh's _claude_key_load; restart this unit after /key.
+  daemon = pkgs.writeShellScript "band-daemon" ''
+    for k in /persist/secrets/claude_api/*; do
+      case $k in *~) ;; *) [ -f "$k" ] && . "$k" ;; esac
+    done
+    exec ${pkgs.band}/bin/band daemon run
+  '';
+in
+{
+  home.packages = [ pkgs.band ];
+
+  systemd.user.services.band-daemon = {
+    Unit.Description = "Band daemon (agent seats)";
+    Service = {
+      ExecStart   = "${daemon}";
+      Environment = [ "PATH=/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin" ];  # seats spawn claude, docker, node
+      Restart     = "on-failure";   # `band daemon stop` stays stopped
+      RestartSec  = 3;
+    };
+    Install.WantedBy = [ "default.target" ];
+  };
+}
