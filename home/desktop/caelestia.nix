@@ -46,6 +46,9 @@
       # Still on SUPER+SHIFT+E / SUPER+ALT+B.
       dashboard.showOnHover = false;
 
+      # Notification popups sit on the Top layer, which fullscreen windows cover.
+      general.showOverFullscreen = true;
+
       # awww/mpvpaper own the background layer (video support); set colours
       # with `caelestia scheme set` since the wallpaper no longer drives them.
       background.wallpaperEnabled = false;
