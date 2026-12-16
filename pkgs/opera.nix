@@ -121,11 +121,11 @@ let
 in
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "opera";
-  version = "137.0.6036.63";
+  version = "142.0.6098.45";
 
   src = fetchurl {
     url = "https://get.geo.opera.com/pub/opera/desktop/${finalAttrs.version}/linux/opera-stable_${finalAttrs.version}_amd64.deb";
-    hash = "sha256-uw7cCBUIm+Z88NhP/Uxj6BLzaXw1S8qJNr+wkChR5+E=";
+    hash = "sha256-J2eJbCHjEjVi7G1pRcAQMt4X8JfDePWAGwwV7ou1Mwo=";
   };
 
   # Matches google-chrome: shebang patching misbehaves under strictDeps here.
