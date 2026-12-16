@@ -6,6 +6,8 @@ let
     for k in /persist/secrets/claude_api/*; do
       case $k in *~) ;; *) [ -f "$k" ] && . "$k" ;; esac
     done
+    # Hackathon rules count whatever a seat loads as its mandate, so seats get a clean config and no memory.
+    export CLAUDE_CONFIG_DIR="$HOME/.claude-band" CLAUDE_CODE_DISABLE_AUTO_MEMORY=1
     exec ${pkgs.band}/bin/band daemon run
   '';
 in
