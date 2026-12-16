@@ -1,6 +1,6 @@
 --- a/crates/atuin/src/command/client/search/history_list.rs
 +++ b/crates/atuin/src/command/client/search/history_list.rs
-@@ -198,10 +198,6 @@
+@@ -290,10 +290,6 @@
      columns: &'a [UiColumn],
  }
  
@@ -9,9 +9,9 @@
 -static SLICES: &str = " > 1 2 3 4 5 6 7 8 9   ";
 -
  impl DrawState<'_> {
-     /// Render a complete row for a history item based on configured columns.
-     fn render_row(&mut self, h: &History) {
-@@ -255,18 +251,33 @@
+     fn render_empty_row(&mut self) {
+         self.index();
+@@ -342,18 +338,33 @@
              return;
          }
  
@@ -28,12 +28,12 @@
 +        // `i` already includes the scroll offset, so numbering stays correct
 +        // past the first screenful rather than restarting.
 +        //
-+        // The width stays exactly 3 columns: render_row hardcodes
-+        // `indicator_width: u16 = 3` when working out how much space the
-+        // expanding column gets, so widening here would silently misalign every
-+        // row. Two digits keep a trailing space, three digits fill the field.
++        // The width stays exactly 3 columns: RowLayout::INDICATOR_WIDTH is 3 and
++        // sizes the expanding column from it, so widening here would silently
++        // misalign every row. Two digits keep a trailing space, three digits
++        // fill the field.
 +        let indicator = self.indicator;
-         let i = self.y as usize + self.state.offset;
+         let i = usize::conv(self.y) + self.state.offset;
 -        let i = i.checked_sub(self.state.selected);
 -        let i = i.unwrap_or(10).min(10) * 2;
 -        let prompt: &str = if i == 0 {

@@ -1,6 +1,6 @@
---- a2/crates/atuin/src/command/client/search/engines.rs
-+++ b2/crates/atuin/src/command/client/search/engines.rs
-@@ -63,6 +63,47 @@
+--- a/crates/atuin/src/command/client/search/engines.rs
++++ b/crates/atuin/src/command/client/search/engines.rs
+@@ -59,26 +59,68 @@
      }
  }
  
@@ -47,42 +47,28 @@
 +
  #[enum_dispatch]
  pub trait SearchEngine: Send + Sync + 'static {
-     async fn full_query(
-@@ -72,27 +113,28 @@
-     ) -> Result<Vec<History>>;
+     async fn full_query(&mut self, state: &SearchState, db: &mut Sqlite) -> Result<Vec<History>>;
  
-     async fn query(&mut self, state: &SearchState, db: &mut dyn Database) -> Result<Vec<History>> {
+     async fn query(&mut self, state: &SearchState, db: &mut Sqlite) -> Result<Vec<History>> {
 -        if state.input.as_str().is_empty() {
 +        let results = if state.input.as_str().is_empty() {
              let shells = state.shells.to_filter();
 -            Ok(db
--                .search(
--                    DbSearchMode::FullText,
--                    state.filter_mode,
--                    &state.context,
--                    "",
--                    OptFilters {
--                        limit: Some(200),
--                        authors: all_user_author_filter(),
--                        shells: shells.as_filter(),
--                        ..Default::default()
--                    },
--                )
+-                .search(DbSearchMode::FullText, state.filter_mode, &state.context, "", OptFilters {
+-                    limit: Some(200),
+-                    authors: all_user_author_filter(),
+-                    shells: shells.as_filter(),
+-                    ..Default::default()
+-                })
 -                .await?
 -                .into_iter()
 -                .collect::<Vec<_>>())
-+            db.search(
-+                DbSearchMode::FullText,
-+                state.filter_mode,
-+                &state.context,
-+                "",
-+                OptFilters {
-+                    limit: Some(200),
-+                    authors: all_user_author_filter(),
-+                    shells: shells.as_filter(),
-+                    ..Default::default()
-+                },
-+            )
++            db.search(DbSearchMode::FullText, state.filter_mode, &state.context, "", OptFilters {
++                limit: Some(200),
++                authors: all_user_author_filter(),
++                shells: shells.as_filter(),
++                ..Default::default()
++            })
 +            .await?
 +            .into_iter()
 +            .collect::<Vec<_>>()

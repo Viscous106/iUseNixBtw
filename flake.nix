@@ -8,6 +8,10 @@
     # rate limit), so bump by hand: curl -sL https://channels.nixos.org/nixos-unstable-small/git-revision
     nixpkgs-claude.url = "github:NixOS/nixpkgs/b5d3ea6c1e32509e55bbdc01820891a07adc47a6";  # claude-code 2.1.332
 
+    # atuin only (overlays/default.nix): the first newer atuin to open the history DB migrates it forward and older
+    # atuin then refuses it, so atuin must not move back with a nixpkgs rollback. Rev-pinned.
+    nixpkgs-atuin.url = "github:NixOS/nixpkgs/0e38b80e89954d74990f056730ca713b6d95cdd6";  # atuin 18.28.0
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";

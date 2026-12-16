@@ -34,9 +34,11 @@ inputs: final: prev: {
   wispr-flow       = final.callPackage ../pkgs/wispr-flow.nix { };       # dictation, run by home/services/wispr-flow.nix
   band             = final.callPackage ../pkgs/band.nix { };             # Band agent rooms, run by home/services/band.nix
 
-  # atuin with stable row numbers and deduplicated results; builds locally, so tests/opt-level are cut.
-  # Drop this attr to go back to stock atuin.
-  atuin = prev.atuin.overrideAttrs (old: {
+  # atuin from its own pinned input (nixpkgs-atuin in flake.nix) with stable row numbers and deduplicated results;
+  # builds locally, so tests/opt-level are cut. The patches target that version: rebase them when bumping it.
+  atuin = (import inputs.nixpkgs-atuin {
+    system = prev.stdenv.hostPlatform.system;
+  }).atuin.overrideAttrs (old: {
     patches = (old.patches or [ ]) ++ [
       ../pkgs/atuin-number-all-rows.patch
       ../pkgs/atuin-dedup-search-results.patch
