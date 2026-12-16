@@ -126,6 +126,13 @@
   # amd-pstate-epp only offers performance/powersave; ppd drives EPP from powersave.
   powerManagement.cpuFreqGovernor = lib.mkDefault "powersave";
 
+  # Suspend only on lid close (battery and AC); never from idle.
+  services.logind.settings.Login = {
+    HandleLidSwitch              = "suspend";
+    HandleLidSwitchExternalPower = "suspend";
+    IdleAction                   = "ignore";
+  };
+
   # Caelestia's bar needs UPower on DBus to show a battery instead of a
   # power-profile icon. Reports state only; independent of ppd.
   services.upower.enable = true;

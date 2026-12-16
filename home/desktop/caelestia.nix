@@ -30,15 +30,13 @@
       # Default is ~/Pictures/Wallpapers (capital W); scanned recursively.
       paths.wallpaperDir = "~/Pictures/wallpapers";
 
-      # Sole idle manager (no hypridle). Plain suspend: suspend-then-hibernate
-      # needs a resume offset for the btrfs swapfile, which is not configured.
+      # Sole idle manager (no hypridle). No idle suspend: the lid switch is the only trigger.
       general.idle = {
         lockBeforeSleep  = true;
         inhibitWhenAudio = true;
         timeouts = [
           { timeout = 180; idleAction = "lock"; }
           { timeout = 300; idleAction = "dpms off"; returnAction = "dpms on"; }
-          { timeout = 600; idleAction = [ "suspend" ]; }
         ];
       };
 

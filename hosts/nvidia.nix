@@ -22,11 +22,13 @@
       };
   };
 
-  # ── Disable runtime D3 (RTD3) on the dGPU ─────────────────────────────────
-  # Saves ~nothing without an iGPU and self-deadlocks on console_lock during suspend.
+  # RTD3 off: saves ~nothing without an iGPU and self-deadlocks on console_lock during suspend.
+  # TemporaryFilePath: save VRAM to disk on suspend; unset, it went to RAM and failed with NV_ERR_NO_MEMORY.
   boot.extraModprobeConfig = ''
     options nvidia NVreg_DynamicPowerManagement=0x00
+    options nvidia NVreg_TemporaryFilePath=/var/tmp
   '';
+
   # Keep the GPU's PCI runtime PM pinned "on" so supergfxd (Hybrid mode sets
   # it to "auto") can't re-enable runtime suspend behind the driver's back.
   services.udev.extraRules = ''
