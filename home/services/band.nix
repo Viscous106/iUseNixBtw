@@ -8,6 +8,8 @@ let
     done
     # Hackathon rules count whatever a seat loads as its mandate, so seats get a clean config and no memory.
     export CLAUDE_CONFIG_DIR="$HOME/.claude-band" CLAUDE_CODE_DISABLE_AUTO_MEMORY=1
+    # The daemon stages only jamd into ~/.local/share/jam/daemon; seats launch their message relay from the jam beside it.
+    mkdir -p "$HOME/.local/share/jam/daemon" && ln -sfn ${pkgs.band}/bin/jam "$HOME/.local/share/jam/daemon/jam"
     exec ${pkgs.band}/bin/band daemon run
   '';
 in
