@@ -22,8 +22,8 @@
           bs (tap-hold-press 0 20000 bksl lctl)
           cp (tap-hold-press 0 20000 esc lalt)
           en (tap-hold-press 0 20000 ret lalt)
-          sp (tap-hold-press 0 20000 spc (multi lctl (layer-while-held mouse)))
-          es (tap-hold-press 0 20000 esc (multi lctl (layer-while-held escfn)))
+          sp (tap-hold-press 0 20000 spc (multi rctl (layer-while-held mouse)))
+          es (tap-hold-press 0 20000 esc (multi rctl (layer-while-held escfn)))
           sh (one-shot 20000 lsft)
         )
 
@@ -32,21 +32,21 @@
           lsft @sh  rsft @sh  esc @es
           lalt lmet  ralt rmet)
 
-        ;; Hold Space: Ctrl for everything unmapped, mouse and arrows on the mapped keys.
+        ;; Hold Space: Ctrl (right one, so Tab's left Ctrl survives the unmod) for unmapped keys, mouse and arrows on the mapped ones.
         (deflayermap (mouse)
-          caps (unmod (lctl) mlft)
-          ret  (unmod (lctl) mrgt)
-          j    (unmod (lctl) left)
-          p    (unmod (lctl) right)
-          v    (unmod (lctl) up)
-          c    (unmod (lctl) down)
-          b    (unmod (lctl) spc))
+          caps (unmod (rctl) mlft)
+          ret  (unmod (rctl) mrgt)
+          j    (unmod (rctl) left)
+          p    (unmod (rctl) right)
+          v    (unmod (rctl) up)
+          c    (unmod (rctl) down)
+          b    (unmod (rctl) spc))
 
-        ;; Hold physical Esc: Ctrl for everything unmapped.
+        ;; Hold physical Esc: right Ctrl for everything unmapped.
         (deflayermap (escfn)
-          del  (unmod (lctl) f24)
-          lsft (unmod (lctl) caps)
-          rsft (unmod (lctl) caps))
+          del  (unmod (rctl) f24)
+          lsft (unmod (rctl) caps)
+          rsft (unmod (rctl) caps))
       '';
     };
 
