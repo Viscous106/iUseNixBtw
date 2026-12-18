@@ -12,7 +12,7 @@
     # you get depends on shell-init order.
     enableSshSupport = false;
     
-    defaultCacheTtl = 7200;
-    maxCacheTtl = 7200;
+    defaultCacheTtl = 28800; # forget after 8h without use
+    maxCacheTtl = 86400;     # always forget after 24h
   };
 }
