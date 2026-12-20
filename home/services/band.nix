@@ -26,4 +26,20 @@ in
     };
     Install.WantedBy = [ "default.target" ];
   };
+
+  # Dark-factory hackathon supervisor: restores keep-awake/sync/snapshots after a reboot and wakes a stalled band with one
+  # neutral notice. Remove this block (and the script in ~/Viscous/hackathon/dark-factory-private) once the run is submitted.
+  systemd.user.services.factory-supervisor = {
+    Unit.Description = "Dark factory supervisor";
+    Service = {
+      Type        = "oneshot";
+      ExecStart   = "${pkgs.bash}/bin/bash %h/Viscous/hackathon/dark-factory-private/factory-supervisor.sh";
+      Environment = [ "PATH=/etc/profiles/per-user/${config.home.username}/bin:/run/current-system/sw/bin" ];
+    };
+  };
+  systemd.user.timers.factory-supervisor = {
+    Unit.Description = "Dark factory supervisor, every 10 minutes";
+    Timer = { OnBootSec = "5min"; OnUnitActiveSec = "10min"; };
+    Install.WantedBy = [ "timers.target" ];
+  };
 }
