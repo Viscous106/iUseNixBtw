@@ -135,7 +135,8 @@
       "Bash(pnpm publish *)",
       "Bash(cargo publish *)",
       "Bash(gh auth *)"
-    ]
+    ],
+    "defaultMode": "auto"
   },
   "model": "sonnet",
   "hooks": {
