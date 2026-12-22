@@ -222,9 +222,12 @@ hl.window_rule({
   match = { title = "^(Picture-in-Picture)$" },
   opacity = "0.95 0.75",
 })
+-- Clamp & center settings dialogs (blueman-manager restores dconf window sizes from larger monitors).
 hl.window_rule({
   match = { tag = "settings*" },
-  size = "70% 70%",
+  size = "(monitor_w*0.7) (monitor_h*0.7)",
+  max_size = "(monitor_w*0.85) (monitor_h*0.85)",
+  center = true,
 })
 hl.window_rule({
   match = { title = "^(Picture-in-Picture)$" },

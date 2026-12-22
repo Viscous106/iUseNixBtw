@@ -223,7 +223,16 @@
     "superpowers@claude-plugins-official": true,
     "rust-analyzer-lsp@claude-plugins-official": true,
     "telegram@anthropic-plugin-directory": true,
-    "aws-startup-advisor@claude-plugins-official": true
+    "aws-startup-advisor@claude-plugins-official": true,
+    "band-peer@jam": true
+  },
+  "extraKnownMarketplaces": {
+    "jam": {
+      "source": {
+        "source": "directory",
+        "path": "/nix/store/2g69s90das5byxgj1g5g6glmm6n6z98i-band-0.6.3/lib/Band/claude-plugin-marketplace"
+      }
+    }
   },
   "sandbox": {
     "enabled": true,
