@@ -72,6 +72,10 @@
   # Wispr Flow reads the focused app over AT-SPI on Hyprland.
   services.gnome.at-spi2-core.enable = true;
 
+  # ── Flatpak ───────────────────────────────────────────────────────────────
+  # Runtime and XDG/portal wiring for user-level Flatpaks (home/apps/notion.nix).
+  services.flatpak.enable = true;
+
   # ── Bluetooth ─────────────────────────────────────────────────────────────
   hardware.bluetooth.enable      = true;
   hardware.bluetooth.powerOnBoot = true;

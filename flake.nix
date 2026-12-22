@@ -54,6 +54,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Declarative user-level Flatpak management (used for official Notion Desktop).
+    nix-flatpak.url = "github:gmodena/nix-flatpak?ref=v0.8.0";
+
     # Local checkout (home/dev/claude-lend.nix); git+file copies only tracked files.
     # After changing it: `nix flake update claude-lend`.
     claude-lend = {

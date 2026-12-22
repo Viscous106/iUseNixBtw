@@ -5,6 +5,7 @@
   imports = [
     inputs.hyprland.homeManagerModules.default
     inputs.nix-index-database.homeModules.nix-index
+    inputs.nix-flatpak.homeManagerModules.nix-flatpak
   ] ++ import ../lib/import-dir.nix lib ./.;
 
   home.username      = user.username;
