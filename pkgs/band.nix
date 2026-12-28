@@ -30,7 +30,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     })
     (fetchurl {
       url = "https://downloads.band.ai/desktop/latest/linux/jam-amd64.deb";
-      hash = "sha256-VlOJhpb9rldoWFOqJL93fKP4RGsYmc5MYpfgo8CxY5o=";
+      hash = "sha256-J48MXs8emDUz6jwlNi+lxOmhrD01mpQv6dF5oCl8lxg=";
     })
   ];
 
