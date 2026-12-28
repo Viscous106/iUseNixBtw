@@ -6,6 +6,8 @@
     enable          = true;
     xwayland.enable = true;
     package = pkgs.hyprland-pinned;  # overlays/default.nix
+    # The flake's own portal pulls in a guiutils-wrapped Hyprland, which no longer builds.
+    portalPackage = pkgs.xdg-desktop-portal-hyprland;
   };
 
   # ── Wayland-native Chromium / Electron ────────────────────────────────────
@@ -29,6 +31,7 @@
     libnotify
     xdg-utils
     qt6Packages.qt6ct
+    hyprland-guiutils      # hyprland-dialog etc.; Hyprland warns at startup without it
   ];
 
   # ── Fonts ─────────────────────────────────────────────────────────────────

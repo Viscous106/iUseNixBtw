@@ -15,6 +15,7 @@ let
     "hypr/scripts"                 = "hypr/scripts";
     "hypr/icons"                   = "hypr/icons";
     "hypr/shaders"                 = "hypr/shaders";
+    "caelestia/config.json"        = "caelestia/config.json";   # shell + CLI shared settings; caelestia rewrites it
     "quickshell/wallpaper-picker"  = "quickshell/wallpaper-picker";
     "quickshell/rope-select"       = "quickshell/rope-select";
     "quickshell/clipboard-panel"   = "quickshell/clipboard-panel";

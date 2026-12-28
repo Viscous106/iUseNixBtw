@@ -2,11 +2,13 @@ Standalone "battery" bar entry: fill-gauge widget, click/scroll cycles readout, 
 diff -ruN a/modules/bar/components/Battery.qml b/modules/bar/components/Battery.qml
 --- a/modules/bar/components/Battery.qml
 +++ b/modules/bar/components/Battery.qml
-@@ -0,0 +1,189 @@
+@@ -0,0 +1,191 @@
 +import QtQuick
 +import QtQuick.Layouts
 +import Quickshell.Services.UPower
++import Quickshell.Widgets
 +import Caelestia.Config
++import Caelestia.Scheme
 +import qs.components
 +import qs.services
 +
@@ -42,7 +44,7 @@ diff -ruN a/modules/bar/components/Battery.qml b/modules/bar/components/Battery.
 +
 +    // All four come from the Material You palette, so the gauge keeps
 +    // tracking `caelestia scheme` instead of pinning literal red/amber/green.
-+    readonly property color fillColour: charging ? Colours.palette.m3primary : level < 0.2 ? Colours.palette.m3error : level < 0.4 ? Colours.palette.m3tertiary : Colours.palette.m3secondary
++    readonly property color fillColour: charging ? Colours.palette.primary : level < 0.2 ? Colours.palette.error : level < 0.4 ? Colours.palette.tertiary : Colours.palette.secondary
 +
 +    readonly property string label: {
 +        if (readout === 1) {
@@ -102,7 +104,7 @@ diff -ruN a/modules/bar/components/Battery.qml b/modules/bar/components/Battery.
 +                color: root.fillColour
 +            }
 +
-+            StyledClippingRect {
++            ClippingRectangle {
 +                id: track
 +
 +                anchors.top: cap.bottom
@@ -112,9 +114,9 @@ diff -ruN a/modules/bar/components/Battery.qml b/modules/bar/components/Battery.
 +
 +                implicitWidth: 20
 +                radius: Tokens.rounding.small
-+                color: Colours.tPalette.m3surfaceContainer
++                color: Colours.tPalette.surfaceContainer
 +
-+                StyledClippingRect {
++                ClippingRectangle {
 +                    id: fill
 +
 +                    anchors.bottom: parent.bottom
@@ -141,7 +143,7 @@ diff -ruN a/modules/bar/components/Battery.qml b/modules/bar/components/Battery.
 +
 +                        implicitHeight: 7
 +                        visible: root.charging
-+                        color: Qt.alpha(Colours.palette.m3onPrimary, 0.45)
++                        color: Qt.alpha(Colours.palette.onPrimary, 0.45)
 +                    }
 +
 +                    SequentialAnimation {
@@ -210,10 +212,10 @@ diff -ruN a/modules/bar/Bar.qml b/modules/bar/Bar.qml
              popouts.currentName = id.toLowerCase();
              popouts.currentCenter = (ch.item as Item).mapToItem(root, 0, (ch.item as Item).implicitHeight / 2).y ?? 0;
              popouts.hasCurrent = true;
-@@ -85,7 +91,12 @@
-                 Hypr.dispatch(Hypr.usingLua ? `hl.dsp.workspace.toggle_special("${specialWs.slice(8)}")` : `togglespecialworkspace ${specialWs.slice(8)}`);
-             else if (angleDelta.y < 0 || (GlobalConfig.bar.workspaces.perMonitorWorkspaces ? mon.activeWorkspace?.id : Hypr.activeWsId) > 1)
-                 Hypr.dispatch(Hypr.usingLua ? `hl.dsp.focus({ workspace = "r${angleDelta.y > 0 ? "-" : "+"}1" })` : `workspace r${angleDelta.y > 0 ? "-" : "+"}1`);
+@@ -88,7 +94,12 @@
+                 Hypr.toggleSpecial(specialWs);
+             else if (mon.activeWorkspace && (angleDelta.y < 0 || mon.activeWorkspace.address !== "1"))
+                 Hypr.focusWorkspace(`r${angleDelta.y > 0 ? "-" : "+"}1`);
 -        } else if (y < screen.height / 2 && Config.bar.scrollActions.volume) {
 +        } else if (ch?.entryId === "battery") {
 +    // Must come before the half-screen branches: the battery sits in

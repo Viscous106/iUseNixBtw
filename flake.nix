@@ -6,7 +6,7 @@
 
     # claude-code only (overlays/default.nix), separate so it can move faster than the system. Rev-pinned (api.github.com
     # rate limit), so bump by hand: curl -sL https://channels.nixos.org/nixos-unstable-small/git-revision
-    nixpkgs-claude.url = "github:NixOS/nixpkgs/b5d3ea6c1e32509e55bbdc01820891a07adc47a6";  # claude-code 2.1.332
+    nixpkgs-claude.url = "github:NixOS/nixpkgs/41313869bff02ea15daf55894dbfa311bb6af095";  # claude-code 2.1.354
 
     # atuin only (overlays/default.nix): the first newer atuin to open the history DB migrates it forward and older
     # atuin then refuses it, so atuin must not move back with a nixpkgs rollback. Rev-pinned.

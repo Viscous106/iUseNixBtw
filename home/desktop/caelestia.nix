@@ -26,10 +26,8 @@
     # has one startup mechanism.
     systemd.enable = false;
 
+    # Wallpaper dir lives in dotfiles/caelestia/config.json (shared by shell and CLI).
     settings = {
-      # Default is ~/Pictures/Wallpapers (capital W); scanned recursively.
-      paths.wallpaperDir = "~/Pictures/wallpapers";
-
       # Sole idle manager (no hypridle). No idle suspend: the lid switch is the only trigger.
       general.idle = {
         lockBeforeSleep  = true;
@@ -87,9 +85,6 @@
       session.vimKeybinds = true;
     };
   };
-
-  # The CLI ignores shell.json's paths.wallpaperDir and reads this instead.
-  home.sessionVariables.CAELESTIA_WALLPAPERS_DIR = "${config.home.homeDirectory}/Pictures/wallpapers";
 
   home.packages = [
     # `caelestia clipboard` (SUPER+V) shells out to `fuzzel --dmenu`.
