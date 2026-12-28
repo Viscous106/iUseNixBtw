@@ -7,6 +7,7 @@ inputs: final: prev: {
     wrapRuntimeDeps = false;
     glaze-hyprland = prev.glaze.overrideAttrs (old: {
       version = "7.2.0";
+      patches = [ ];  # nixpkgs' patch targets 8.x
       src = prev.fetchFromGitHub {
         owner = "stephenberry";
         repo  = "glaze";
@@ -33,6 +34,7 @@ inputs: final: prev: {
   solc-bin         = final.callPackage ../pkgs/solc-bin.nix { };         # pinned solc builds for web3.nix
   wispr-flow       = final.callPackage ../pkgs/wispr-flow.nix { };       # dictation, run by home/services/wispr-flow.nix
   band             = final.callPackage ../pkgs/band.nix { };             # Band agent rooms, run by home/services/band.nix
+  phonebox         = final.callPackage ../pkgs/phonebox.nix { };         # phone desk panel agent, run by home/services/phonebox.nix
 
   # atuin from its own pinned input (nixpkgs-atuin in flake.nix) with stable row numbers and deduplicated results;
   # builds locally, so tests/opt-level are cut. The patches target that version: rebase them when bumping it.
