@@ -13,11 +13,11 @@
 
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "phonebox";
-  version = "0.13.5";
+  version = "0.13.7";
 
   src = fetchurl {
     url = "https://github.com/ersinkoc/phonebox/releases/download/v${finalAttrs.version}/PhoneBoxAgent-${finalAttrs.version}-linux-x64.tar.gz";
-    hash = "sha256-Ss4lEXzDdBF+nHgoEp+6vkhkaoSag7HPlnED4XQ8ZMg=";
+    hash = "sha256-G9W60dUZ2rwQDlz7Kk4CXeQV6z7AM8skbimmhi2C6pc=";
   };
 
   nativeBuildInputs = [ makeWrapper ];
