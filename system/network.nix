@@ -56,6 +56,9 @@
     openFirewall = true;
   };
 
+  # mosh-server for Moshi on the phone; its UDP ports are reachable over tailscale0 only.
+  programs.mosh = { enable = true; openFirewall = false; };
+
   programs.ssh = {
     startAgent  = true;
     agentTimeout = "4h";
