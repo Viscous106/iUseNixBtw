@@ -35,6 +35,25 @@ $(printf '%s' "$input" | jq -r '
   ] | @tsv')
 EOF
 
+# ---- PhoneBox desk panel: push quota to the phone (it cannot read a token login itself) ----
+phonebox_push() { # key pct resets_at date-format
+  [ "$2" -ge 0 ] && [ "$3" -gt "$now" ] || return 0
+  local level=ok
+  [ "$2" -ge 50 ] && level=warn
+  [ "$2" -ge 80 ] && level=error
+  curl -s -m 1 -o /dev/null -X POST "http://127.0.0.1:8765/api/push/$1?ttl=$(($3 - now))" \
+    -H 'Content-Type: application/json' \
+    -d "$(printf '{"value":%d,"unit":"%%","sub":"resets %s","progress":%d.%02d,"level":"%s"}' \
+      "$2" "$(date -d "@$3" "+$4")" $(($2 / 100)) $(($2 % 100)) "$level")"
+}
+# Only after a new API call, so idle sessions don't overwrite newer numbers with stale ones.
+sid=$(printf '%s' "$input" | jq -r '.session_id // "none"' | tr -cd 'A-Za-z0-9-')
+mark="${XDG_RUNTIME_DIR:-/tmp}/phonebox-claude-$sid"
+if [ "$(cat "$mark" 2>/dev/null)" != "$api_ms" ] && printf '%s' "$api_ms" 2>/dev/null >"$mark"; then
+  { phonebox_push claude-5h "$rl5_pct" "$rl5_reset" '%H:%M'
+    phonebox_push claude-7d "$rl7_pct" "$rl7_reset" '%a %H:%M'; } >/dev/null 2>&1 &
+fi
+
 # ---- ANSI 256 colors ----
 e=$'\033'; R="${e}[0m"; B="${e}[1m"
 purple="${e}[38;5;141m"; magenta="${e}[38;5;207m"; white="${e}[38;5;255m"

@@ -15,7 +15,6 @@
     rofi               # RofiSearch / ScreenMode / ZshChangeTheme / WallpaperEffects menus
     wl-kbptr
     nwg-displays       # SUPER+ALT+M
-    hyprland-qtutils
 
     # Media keys / OSD scripts
     playerctl

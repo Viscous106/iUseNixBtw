@@ -160,6 +160,24 @@
             "timeout": 5
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -s --noproxy 127.0.0.1 --max-time 3600 -X POST http://127.0.0.1:8765/api/hooks/claude/stop -H \"Content-Type: application/json\" --data-binary \"@-\" || exit 0",
+            "timeout": 315
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -s --noproxy 127.0.0.1 --max-time 3 -X POST http://127.0.0.1:8765/api/hooks/claude/continued -H \"Content-Type: application/json\" --data-binary \"@-\" || exit 0",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "SessionStart": [
@@ -191,6 +209,15 @@
             "timeout": 5
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -s --noproxy 127.0.0.1 --max-time 3 -X POST http://127.0.0.1:8765/api/hooks/claude/continued -H \"Content-Type: application/json\" --data-binary \"@-\" || exit 0",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "SessionEnd": [
@@ -209,6 +236,30 @@
             "type": "command",
             "command": "bash ~/brain/_system/claude/session-end.sh 2>/dev/null; true",
             "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -s --noproxy 127.0.0.1 --max-time 3600 -X POST http://127.0.0.1:8765/api/hooks/claude/permission -H \"Content-Type: application/json\" --data-binary \"@-\" || exit 0",
+            "timeout": 315
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -s --noproxy 127.0.0.1 --max-time 3 -X POST http://127.0.0.1:8765/api/hooks/claude/continued -H \"Content-Type: application/json\" --data-binary \"@-\" || exit 0",
+            "timeout": 10
           }
         ]
       }
@@ -322,7 +373,6 @@
       "effortLevel": "medium"
     }
   },
-  "advisorModel": "fable",
   "tui": "fullscreen",
   "voice": {
     "enabled": true,

@@ -21,9 +21,6 @@
     efiSysMountPoint     = "/boot";
   };
 
-  # Better LUKS prompt; prerequisite for systemd-cryptenroll / TPM2 unlock.
-  boot.initrd.systemd.enable = true;
-
   # ── Disk encryption ─────────────────────────────────────────────────────────
   boot.initrd.luks.devices."cryptroot" = {
     # GPT partlabel from install-nvme-encrypted.sh: no per-install UUID edit,
