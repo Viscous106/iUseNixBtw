@@ -53,5 +53,6 @@
 
     # ── Android ──────────────────────────────────────────────────────────
     android-tools  # adb, fastboot (standalone; not the full licensed SDK)
+    scrcpy         # mirror/control the phone over adb
   ];
 }
